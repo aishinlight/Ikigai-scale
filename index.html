@@ -127,7 +127,7 @@ h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:40px
       <div class="interp" id="interp"></div>
       <div class="actions">
         <button class="btn main" id="pdfBtn" type="button" data-t="pdf"></button>
-        <button class="btn" id="backBtn" type="button" data-t="back"></button>
+        <button class="btn" id="resetBtn" type="button" data-t="reset"></button>
       </div>
       <p class="msg" id="pdfMsg" role="alert" style="margin:14px 0 0" hidden></p>
     </div>
@@ -151,7 +151,7 @@ const T = {
     rsub: 'Чим ширша павутина — тим повніше ваше відчуття сенсу прямо зараз',
     pdf: 'Зберегти у PDF', pdfBusy: 'Готую PDF…', pdfErr: 'Не вдалося створити PDF. Спробуйте ще раз.',
     file: 'ikigai-9-uk.pdf', locale: 'uk-UA',
-    back: '← Змінити відповіді',
+    reset: 'Очистити дані',
     chart: 'Радарна діаграма результатів Ікіґай-9',
     foot: ['Шкалу Ikigai-9 розробили Таданорі Імаї та колеги (2012).', 'Це інструмент самопізнання, не діагностика. Рівні результатів — орієнтир для роздумів, а не офіційні норми шкали.'],
     q: ['Я вірю, що маю певний вплив на когось.','Моє життя духовно багате та наповнене.','Мені цікаво багато речей.','Я відчуваю, що роблю внесок для когось або для суспільства.','Я хочу розвиватися.','Я часто відчуваю себе щасливою / щасливим.','Я думаю, що моє існування потрібне — комусь або чомусь.','Я хочу навчитися чогось нового або розпочати щось.','У мене є простір у думках — для роздумів, мрій, ідей.'],
@@ -174,7 +174,7 @@ const T = {
     rsub: 'The wider the web, the more fully you experience a sense of meaning right now',
     pdf: 'Save as PDF', pdfBusy: 'Preparing PDF…', pdfErr: 'The PDF could not be created. Please try again.',
     file: 'ikigai-9-en.pdf', locale: 'en-GB',
-    back: '← Change my answers',
+    reset: 'Reset data',
     chart: 'Radar chart of Ikigai-9 scores',
     foot: ['The Ikigai-9 scale was developed by Tadanori Imai and colleagues (2012).', 'This is a self-reflection tool, not a clinical assessment. The score ranges are a prompt for reflection, not official norms of the scale.'],
     q: ['I believe that I have some impact on someone.','My life is mentally rich and fulfilled.','I am interested in many things.','I feel that I am contributing to someone or to society.','I would like to develop myself.',"I often feel that I'm happy.",'I think that my existence is needed by something or someone.','I would like to learn something new or start something.','I have room in my mind.'],
@@ -283,9 +283,12 @@ $('survey').addEventListener('submit', e => {
   $('rtitle').focus({ preventScroll: true });
 });
 
-$('backBtn').addEventListener('click', () => {
+$('resetBtn').addEventListener('click', () => {
+  if (pdfBusy) return;
+  answers.fill(null); checked = false;
   $('result').hidden = true;
   $('survey').hidden = false;
+  render();
   scrollTo(0, 0);
 });
 
